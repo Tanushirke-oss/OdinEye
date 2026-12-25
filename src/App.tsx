@@ -41,8 +41,8 @@ import type {
   TimerMode,
 } from './types';
 import { audioEngine } from './utils/audioEngine';
+import { floatingTimerPiP } from './utils/floatingTimerPip';
 import {
-  formatTime,
   getInitialAudioState,
   getLocalDateKey,
   getSeededFocusSessions,
@@ -56,8 +56,6 @@ import {
   generateOrUpdateDailyPuzzle,
   getRemainingUnusedWordCount,
 } from './utils/wordPuzzle';
-
-type DocumentPiPWindow = Window;
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
@@ -510,161 +508,97 @@ export default function App() {
     adjustMinutes,
   } = useTimer({ onComplete: handleTimerComplete });
 
-  // Sync Document Picture-in-Picture window if open
-  const pipWindowRef = useRef<DocumentPiPWindow | null>(null);
+  // External circular-dial Document PiP window (exact OdinEye floating timer across tabs & apps)
+  const [isFloatingExternal, setIsFloatingExternal] = useState(false);
+  const pipDismissedForRunRef = useRef(false);
+  const timerRunningRef = useRef(timer.running);
+  const snapshotRef = useRef({ timer, elapsedPct, activeObjective });
+
+  useEffect(() => {
+    timerRunningRef.current = timer.running;
+    snapshotRef.current = { timer, elapsedPct, activeObjective };
+  }, [timer, elapsedPct, activeObjective]);
+
   const toggleRef = useRef(toggle);
   useEffect(() => {
     toggleRef.current = toggle;
   }, [toggle]);
 
-  const updatePiPContent = useCallback(
-    (win: DocumentPiPWindow | null) => {
-      if (!win || win.closed) return;
-      const clock = win.document.getElementById('pip-clock');
-      if (clock) clock.textContent = formatTime(timer.remainingSeconds);
-
-      const modeEl = win.document.getElementById('pip-mode');
-      if (modeEl) modeEl.textContent = TIMER_MODES[timer.mode].label;
-
-      const btn = win.document.getElementById('pip-toggle');
-      if (btn) {
-        btn.textContent = timer.running ? 'Timer On · Pause' : 'Timer Off · Start';
-        btn.style.background = timer.running ? '#A800AB' : '#626200';
-      }
-
-      const ring = win.document.getElementById('pip-ring');
-      if (ring) {
-        const pCirc = 439.8;
-        ring.setAttribute('stroke-dashoffset', String(pCirc * (1 - elapsedPct / 100)));
-        ring.setAttribute('stroke', timer.running ? '#A800AB' : '#626200');
-      }
-
-      const hand = win.document.getElementById('pip-hand');
-      if (hand) {
-        hand.setAttribute(
-          'transform',
-          `rotate(${((elapsedPct / 100) * 360).toFixed(1)} 85 85)`
-        );
-      }
-
-      const obj = win.document.getElementById('pip-obj');
-      if (obj) obj.textContent = activeObjective;
-    },
-    [timer, elapsedPct, activeObjective]
+  const getPiPCallbacks = useCallback(
+    () => ({
+      onToggleRun: () => toggleRef.current(),
+      // Closing PiP via × hides ONLY the floating window; timer keeps ticking on OdinEye
+      onUserClose: () => {
+        pipDismissedForRunRef.current = true;
+      },
+      onOpenChange: (open: boolean) => {
+        setIsFloatingExternal(open);
+      },
+    }),
+    []
   );
 
+  // Sync live countdown, ring arc, button label, and objective into the open PiP window
   useEffect(() => {
-    updatePiPContent(pipWindowRef.current);
-  }, [updatePiPContent]);
-
-  const handlePopOut = useCallback(async () => {
-    const existing = pipWindowRef.current;
-    if (existing && !existing.closed) {
-      try {
-        existing.focus();
-      } catch {
-        // Ignore focus errors
-      }
-      return;
+    if (floatingTimerPiP.isOpen) {
+      floatingTimerPiP.update({ timer, elapsedPct, activeObjective });
     }
+  }, [timer, elapsedPct, activeObjective]);
 
-    if (typeof window !== 'undefined' && window.documentPictureInPicture) {
-      try {
-        const win = await window.documentPictureInPicture.requestWindow({
-          width: 300,
-          height: 320,
-        });
-        pipWindowRef.current = win;
-        win.document.title = 'Active Session · OdinEye';
-        win.document.body.style.cssText =
-          'margin:0;padding:16px;font-family:Lato,sans-serif;background:#FAFAF2;color:#1B1C18;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:100vh;box-sizing:border-box;';
-
-        const titleDiv = win.document.createElement('div');
-        titleDiv.style.cssText =
-          'font-size:11px;color:#626200;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;';
-        titleDiv.textContent = 'Active Session · OdinEye';
-
-        const dialWrap = win.document.createElement('div');
-        dialWrap.style.cssText =
-          'position:relative;width:170px;height:170px;display:flex;align-items:center;justify-content:center;';
-        const svgNS = 'http://www.w3.org/2000/svg';
-        const svg = win.document.createElementNS(svgNS, 'svg');
-        svg.setAttribute('viewBox', '0 0 170 170');
-        svg.style.cssText = 'width:170px;height:170px;';
-
-        const outer = win.document.createElementNS(svgNS, 'circle');
-        outer.setAttribute('cx', '85');
-        outer.setAttribute('cy', '85');
-        outer.setAttribute('r', '80');
-        outer.setAttribute('fill', '#FAFAF2');
-        outer.setAttribute('stroke', '#CAC7AE');
-        outer.setAttribute('stroke-width', '2');
-
-        const track = win.document.createElementNS(svgNS, 'circle');
-        track.setAttribute('cx', '85');
-        track.setAttribute('cy', '85');
-        track.setAttribute('r', '70');
-        track.setAttribute('fill', '#FFFFFF');
-        track.setAttribute('stroke', '#E3E3DB');
-        track.setAttribute('stroke-width', '7');
-
-        const ring = win.document.createElementNS(svgNS, 'circle');
-        ring.id = 'pip-ring';
-        ring.setAttribute('cx', '85');
-        ring.setAttribute('cy', '85');
-        ring.setAttribute('r', '70');
-        ring.setAttribute('fill', 'none');
-        ring.setAttribute('stroke', '#626200');
-        ring.setAttribute('stroke-width', '7');
-        ring.setAttribute('stroke-linecap', 'round');
-        ring.setAttribute('stroke-dasharray', '439.8');
-        ring.setAttribute('stroke-dashoffset', '439.8');
-        ring.setAttribute('transform', 'rotate(-90 85 85)');
-
-        const handGroup = win.document.createElementNS(svgNS, 'g');
-        handGroup.id = 'pip-hand';
-        const poly = win.document.createElementNS(svgNS, 'polygon');
-        poly.setAttribute('points', '85,10 81,19 89,19');
-        poly.setAttribute('fill', '#A800AB');
-        handGroup.appendChild(poly);
-
-        svg.append(outer, track, ring, handGroup);
-
-        const centerText = win.document.createElement('div');
-        centerText.style.cssText =
-          'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;';
-        const clockEl = win.document.createElement('div');
-        clockEl.id = 'pip-clock';
-        clockEl.style.cssText =
-          'font-family:"Source Code Pro",monospace;font-size:32px;font-weight:600;font-variant-numeric:tabular-nums;';
-        const modeEl = win.document.createElement('div');
-        modeEl.id = 'pip-mode';
-        modeEl.style.cssText = 'font-size:11px;color:#484835;';
-        centerText.append(clockEl, modeEl);
-        dialWrap.append(svg, centerText);
-
-        const btn = win.document.createElement('button');
-        btn.id = 'pip-toggle';
-        btn.style.cssText =
-          'padding:8px 18px;border-radius:9999px;border:none;background:#626200;color:#FFFFFF;font-weight:700;font-size:12px;letter-spacing:0.4px;text-transform:uppercase;cursor:pointer;';
-        btn.addEventListener('click', () => toggleRef.current());
-
-        const objEl = win.document.createElement('div');
-        objEl.id = 'pip-obj';
-        objEl.style.cssText =
-          'font-size:12px;color:#484835;max-width:260px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
-
-        win.document.body.append(titleDiv, dialWrap, btn, objEl);
-        updatePiPContent(win);
-        return;
-      } catch {
-        // Fallback smoothly to in-app maximized circular clock
-      }
+  // Reset dismissal flag when session is fully reset or completes so the next run auto-floats
+  useEffect(() => {
+    if (!timer.running && timer.remainingSeconds === timer.totalSeconds) {
+      pipDismissedForRunRef.current = false;
     }
+  }, [timer.running, timer.remainingSeconds, timer.totalSeconds]);
 
-    handleChangeMiniSize('maximized');
-    showNotice('Picture-in-Picture is unavailable here; opened the floating dial clock instead.');
-  }, [showNotice, updatePiPContent, handleChangeMiniSize]);
+  // Close PiP only if the OdinEye site itself is closed
+  useEffect(() => {
+    const onUnload = () => floatingTimerPiP.close();
+    window.addEventListener('beforeunload', onUnload);
+    return () => {
+      window.removeEventListener('beforeunload', onUnload);
+    };
+  }, []);
+
+  const openPiP = useCallback(
+    async (opts: { auto: boolean; initialRunning?: boolean }) => {
+      if (opts.auto && pipDismissedForRunRef.current) return;
+      if (!opts.auto) {
+        pipDismissedForRunRef.current = false;
+      }
+      const initialSnapshot =
+        opts.initialRunning !== undefined
+          ? {
+              ...snapshotRef.current,
+              timer: { ...snapshotRef.current.timer, running: opts.initialRunning },
+            }
+          : snapshotRef.current;
+
+      const result = await floatingTimerPiP.open(initialSnapshot, getPiPCallbacks());
+      if (result === 'unsupported' && !opts.auto) {
+        handleChangeMiniSize('maximized');
+        showNotice(
+          'Open OdinEye in its own browser tab (for example, your deployed link) to launch the floating Picture-in-Picture timer.'
+        );
+      }
+    },
+    [getPiPCallbacks, handleChangeMiniSize, showNotice]
+  );
+
+  const handlePopOut = useCallback(() => {
+    void openPiP({ auto: false });
+  }, [openPiP]);
+
+  // Starting the timer automatically opens the circular-dial PiP timer across tabs & apps
+  // unless the user closed it with × during this run.
+  const handleToggleRun = useCallback(() => {
+    const willStart = !timerRunningRef.current;
+    toggle();
+    if (willStart && !pipDismissedForRunRef.current && !floatingTimerPiP.isOpen) {
+      void openPiP({ auto: true, initialRunning: true });
+    }
+  }, [toggle, openPiP]);
 
   // Task handlers (local + Firestore sync)
   const handleToggleTask = useCallback(
@@ -836,14 +770,14 @@ export default function App() {
       }
       if (e.code === 'Space') {
         e.preventDefault();
-        toggle();
+        handleToggleRun();
       } else if (e.key === 'm' || e.key === 'M') {
         handleToggleMaster();
       }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [showSplash, toggle, handleToggleMaster]);
+  }, [showSplash, handleToggleRun, handleToggleMaster]);
 
   // Derived today blocks & streak count
   const todayFocusBlocks = useMemo(
@@ -910,7 +844,7 @@ export default function App() {
               onSelectMode={setMode}
               onSelectPreset={setDurationMinutes}
               onAdjustMinutes={adjustMinutes}
-              onToggleRun={toggle}
+              onToggleRun={handleToggleRun}
               onReset={reset}
             />
 
@@ -967,9 +901,10 @@ export default function App() {
         activeObjective={activeObjective}
         sizeMode={miniSizeMode}
         onChangeSizeMode={handleChangeMiniSize}
-        onToggleRun={toggle}
+        onToggleRun={handleToggleRun}
         onReset={reset}
         onPopOut={handlePopOut}
+        isFloatingExternal={isFloatingExternal}
       />
     </div>
   );

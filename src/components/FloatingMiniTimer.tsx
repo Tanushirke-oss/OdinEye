@@ -2,6 +2,7 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  GripHorizontal,
   Maximize2,
   Minimize2,
   Pause,
@@ -9,8 +10,15 @@ import {
   Play,
   RotateCcw,
   Target,
+  X,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import {
+  type PointerEvent as ReactPointerEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import type { MiniSizeMode, TimerState } from '../types';
 import { formatTime, TIMER_MODES } from '../utils/storage';
 
@@ -23,9 +31,54 @@ interface FloatingMiniTimerProps {
   onToggleRun: () => void;
   onReset: () => void;
   onPopOut: () => void;
+  isFloatingExternal?: boolean;
+  inPiP?: boolean;
+  onClosePiP?: () => void;
+}
+
+interface Position {
+  x: number;
+  y: number;
 }
 
 const RING_CIRCUMFERENCE = 2 * Math.PI * 95; // ~596.9
+const POS_STORAGE_KEY = 'odineye_mini_pos_v1';
+const VIEWPORT_MARGIN = 8;
+
+function loadSavedPosition(): Position | null {
+  try {
+    const raw = window.localStorage.getItem(POS_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<Position>;
+    if (typeof parsed.x === 'number' && typeof parsed.y === 'number') {
+      return { x: parsed.x, y: parsed.y };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function savePosition(pos: Position | null): void {
+  try {
+    if (!pos) {
+      window.localStorage.removeItem(POS_STORAGE_KEY);
+    } else {
+      window.localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(pos));
+    }
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
+function clampPosition(pos: Position, width: number, height: number): Position {
+  const maxX = Math.max(VIEWPORT_MARGIN, window.innerWidth - width - VIEWPORT_MARGIN);
+  const maxY = Math.max(VIEWPORT_MARGIN, window.innerHeight - height - VIEWPORT_MARGIN);
+  return {
+    x: Math.min(Math.max(VIEWPORT_MARGIN, pos.x), maxX),
+    y: Math.min(Math.max(VIEWPORT_MARGIN, pos.y), maxY),
+  };
+}
 
 export function FloatingMiniTimer({
   timer,
@@ -36,8 +89,28 @@ export function FloatingMiniTimer({
   onToggleRun,
   onReset,
   onPopOut,
+  isFloatingExternal = false,
+  inPiP = false,
+  onClosePiP,
 }: FloatingMiniTimerProps) {
   const [wallTime, setWallTime] = useState('--:--');
+  const [position, setPosition] = useState<Position | null>(() =>
+    typeof window !== 'undefined' ? loadSavedPosition() : null
+  );
+  const [isDragging, setIsDragging] = useState(false);
+
+  const cardRef = useRef<HTMLElement | null>(null);
+  const dragStateRef = useRef<{
+    pointerId: number;
+    startClientX: number;
+    startClientY: number;
+    startScreenX: number;
+    startScreenY: number;
+    originX: number;
+    originY: number;
+    width: number;
+    height: number;
+  } | null>(null);
 
   useEffect(() => {
     const update = () => {
@@ -54,26 +127,171 @@ export function FloatingMiniTimer({
     return () => window.clearInterval(id);
   }, []);
 
+  // Clamp saved in-page position whenever viewport or card size changes
+  const reclampInPage = useCallback(() => {
+    if (inPiP || !cardRef.current) return;
+    setPosition((prev) => {
+      if (!prev || !cardRef.current) return prev;
+      const rect = cardRef.current.getBoundingClientRect();
+      const clamped = clampPosition(prev, rect.width, rect.height);
+      if (clamped.x === prev.x && clamped.y === prev.y) return prev;
+      savePosition(clamped);
+      return clamped;
+    });
+  }, [inPiP]);
+
+  useEffect(() => {
+    if (inPiP) return;
+    const rafId = window.requestAnimationFrame(reclampInPage);
+    window.addEventListener('resize', reclampInPage);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', reclampInPage);
+    };
+  }, [inPiP, sizeMode, reclampInPage]);
+
+  const handleDragStart = (event: ReactPointerEvent<HTMLDivElement>) => {
+    // Allow clicking buttons inside header without starting a drag
+    if ((event.target as HTMLElement | null)?.closest('button')) return;
+    if (event.button !== 0 && event.pointerType === 'mouse') return;
+
+    const card = cardRef.current;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setIsDragging(true);
+
+    dragStateRef.current = {
+      pointerId: event.pointerId,
+      startClientX: event.clientX,
+      startClientY: event.clientY,
+      startScreenX: event.screenX,
+      startScreenY: event.screenY,
+      originX: rect.left,
+      originY: rect.top,
+      width: rect.width,
+      height: rect.height,
+    };
+  };
+
+  const handleDragMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+
+    if (inPiP) {
+      const pipWin = cardRef.current?.ownerDocument.defaultView;
+      const dx = event.screenX - drag.startScreenX;
+      const dy = event.screenY - drag.startScreenY;
+      if (pipWin && (dx !== 0 || dy !== 0)) {
+        try {
+          pipWin.moveBy(dx, dy);
+          drag.startScreenX = event.screenX;
+          drag.startScreenY = event.screenY;
+        } catch {
+          // Native OS frame dragging remains available if browser restricts moveBy
+        }
+      }
+      return;
+    }
+
+    const next = clampPosition(
+      {
+        x: drag.originX + (event.clientX - drag.startClientX),
+        y: drag.originY + (event.clientY - drag.startClientY),
+      },
+      drag.width,
+      drag.height
+    );
+    setPosition(next);
+  };
+
+  const handleDragEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    dragStateRef.current = null;
+    setIsDragging(false);
+
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+
+    if (!inPiP && cardRef.current) {
+      const rect = cardRef.current.getBoundingClientRect();
+      const clamped = clampPosition(
+        { x: rect.left, y: rect.top },
+        rect.width,
+        rect.height
+      );
+      setPosition(clamped);
+      savePosition(clamped);
+    }
+  };
+
+  const handleResetPosition = () => {
+    if (inPiP) return;
+    setPosition(null);
+    savePosition(null);
+  };
+
   const formatted = formatTime(timer.remainingSeconds);
   const subText = `${TIMER_MODES[timer.mode].label} · ${timer.running ? 'Running' : 'Ready'}`;
   const ringOffset = RING_CIRCUMFERENCE * (1 - elapsedPct / 100);
   const handDeg = (elapsedPct / 100) * 360;
 
-  const containerClass =
-    sizeMode === 'maximized'
-      ? 'fixed bottom-3 left-3 right-3 sm:left-auto sm:bottom-6 sm:right-6 z-50 sm:w-96 max-h-[85vh] overflow-y-auto rounded-lg chrono-stage-bg border-2 border-light-primary shadow-xl p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md'
+  const defaultAnchor = position
+    ? 'fixed z-50'
+    : 'fixed bottom-3 left-3 right-3 sm:left-auto sm:bottom-6 sm:right-6 z-50';
+
+  const containerClass = inPiP
+    ? sizeMode === 'maximized'
+      ? 'w-full h-full overflow-y-auto rounded-lg chrono-stage-bg border-2 border-light-primary p-gutter-md flex flex-col gap-gutter-md box-border'
       : sizeMode === 'minimized'
-        ? 'fixed bottom-3 left-3 right-3 sm:left-auto sm:bottom-6 sm:right-6 z-50 sm:w-64 rounded-lg bg-light-surface-container-lowest border border-light-primary shadow-xl px-3 py-2 sm:p-gutter-sm flex flex-col gap-1 sm:gap-gutter-xs'
-        : 'fixed bottom-3 left-3 right-3 sm:left-auto sm:bottom-6 sm:right-6 z-50 sm:w-80 rounded-lg bg-light-surface-container-lowest border border-light-primary shadow-xl px-3 py-2 sm:p-gutter-md flex flex-col gap-1.5 sm:gap-gutter-sm';
+        ? 'w-full h-full rounded-lg bg-light-surface-container-lowest border border-light-primary px-3.5 py-2.5 flex flex-col justify-center gap-1.5 box-border'
+        : 'w-full h-full rounded-lg bg-light-surface-container-lowest border border-light-primary px-4 py-3 flex flex-col justify-between gap-2 box-border'
+    : sizeMode === 'maximized'
+      ? `${defaultAnchor} ${position ? 'w-[calc(100vw-24px)] sm:w-96' : 'sm:w-96'} max-h-[85vh] overflow-y-auto rounded-lg chrono-stage-bg border-2 border-light-primary shadow-xl p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md`
+      : sizeMode === 'minimized'
+        ? `${defaultAnchor} ${position ? 'w-60 sm:w-64' : 'sm:w-64'} rounded-lg bg-light-surface-container-lowest border border-light-primary shadow-xl px-3 py-2 sm:p-gutter-sm flex flex-col gap-1 sm:gap-gutter-xs`
+        : `${defaultAnchor} ${position ? 'w-72 sm:w-80' : 'sm:w-80'} rounded-lg bg-light-surface-container-lowest border border-light-primary shadow-xl px-3 py-2 sm:p-gutter-md flex flex-col gap-1.5 sm:gap-gutter-sm`;
+
+  const positioningStyle =
+    !inPiP && position
+      ? {
+          left: `${position.x}px`,
+          top: `${position.y}px`,
+          width: undefined,
+        }
+      : undefined;
 
   return (
     <aside
+      ref={cardRef}
       aria-label="Active Study Session Floating Mini Timer"
-      className={containerClass}
+      className={`${containerClass} ${isDragging ? 'select-none shadow-2xl' : ''}`}
+      style={positioningStyle}
     >
-      {/* Top Bar */}
-      <div className="flex items-center justify-between gap-gutter-sm">
+      {/* Draggable Top Bar */}
+      <div
+        onPointerDown={handleDragStart}
+        onPointerMove={handleDragMove}
+        onPointerUp={handleDragEnd}
+        onPointerCancel={handleDragEnd}
+        onDoubleClick={handleResetPosition}
+        title={
+          inPiP
+            ? 'Drag anywhere to reposition Picture-in-Picture'
+            : 'Drag to move · Double-click to snap back to corner'
+        }
+        className={`flex items-center justify-between gap-gutter-sm touch-none select-none ${
+          isDragging ? 'cursor-grabbing' : 'cursor-grab'
+        }`}
+      >
         <div className="flex items-center gap-gutter-xs min-w-0">
+          <GripHorizontal
+            className="w-3.5 h-3.5 text-light-outline shrink-0"
+            aria-hidden="true"
+          />
           <span
             className={`inline-block w-2 h-2 rounded-full shrink-0 ${
               timer.running ? 'bg-light-tertiary' : 'bg-light-primary'
@@ -85,20 +303,42 @@ export function FloatingMiniTimer({
               timer.running ? 'text-light-tertiary' : 'text-light-primary'
             }`}
           >
-            {timer.running ? 'Session Live' : 'Active Session'}
+            {inPiP
+              ? timer.running
+                ? 'OdinEye · Live'
+                : 'OdinEye'
+              : isFloatingExternal
+                ? 'Floating Over Tabs'
+                : timer.running
+                  ? 'Session Live'
+                  : 'Active Session'}
           </span>
         </div>
 
         <div className="flex items-center gap-gutter-xs shrink-0">
-          <button
-            type="button"
-            onClick={onPopOut}
-            aria-label="Pop out active session outside this site"
-            title="Pop out timer (Picture-in-Picture)"
-            className="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change cursor-pointer"
-          >
-            <PictureInPicture2 className="w-4 h-4" aria-hidden="true" />
-          </button>
+          {!inPiP && (
+            <button
+              type="button"
+              onClick={onPopOut}
+              aria-label={
+                isFloatingExternal
+                  ? 'Focus floating timer over other tabs'
+                  : 'Pop out active session as Picture-in-Picture'
+              }
+              title={
+                isFloatingExternal
+                  ? 'Floating over other tabs (click to bring forward)'
+                  : 'Float Active Session over other tabs & apps'
+              }
+              className={`inline-flex items-center justify-center w-7 h-7 rounded transition-colors duration-state-change cursor-pointer ${
+                isFloatingExternal
+                  ? 'bg-light-secondary-container text-light-on-secondary-container'
+                  : 'text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface'
+              }`}
+            >
+              <PictureInPicture2 className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
 
           <button
             type="button"
@@ -139,6 +379,18 @@ export function FloatingMiniTimer({
               <ChevronDown className="w-4 h-4" aria-hidden="true" />
             )}
           </button>
+
+          {inPiP && onClosePiP && (
+            <button
+              type="button"
+              onClick={onClosePiP}
+              aria-label="Close Picture-in-Picture (timer keeps running in OdinEye)"
+              title="Close overlay — timer keeps ticking in OdinEye"
+              className="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change cursor-pointer"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
 

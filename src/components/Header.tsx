@@ -45,7 +45,7 @@ export function Header({
             className="flex items-center gap-2.5 shrink-0 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded"
           >
             <img
-              src="/assets/aistudio/image_03657006.png"
+              src="/odineye-logo.png"
               alt="OdinEye logo"
               className="w-9 h-9 rounded-md object-cover shrink-0 ring-1 ring-light-outline-variant"
             />

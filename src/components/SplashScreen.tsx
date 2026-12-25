@@ -966,7 +966,7 @@ export function SplashScreen({ onDone }: SplashScreenProps) {
           }}
         >
           <img
-            src="/assets/aistudio/image_03657006.png"
+            src="/odineye-logo.png"
             alt="OdinEye logo"
             className="w-full h-full rounded-full object-cover"
           />
