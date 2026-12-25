@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Private study workspace preferences and ambient sound settings for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching the parent userId.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "miniSizeMode": {
+          "type": "string",
+          "description": "Preferred floating mini-timer layout mode.",
+          "enum": ["minimized", "normal", "maximized"]
+        },
+        "lastVisitDate": {
+          "type": "string",
+          "description": "Local YYYY-MM-DD key of the user's most recent visit for daily rollover.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "seeded": {
+          "type": "boolean",
+          "description": "Whether initial sample history has already been imported for this workspace."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["ownerId", "miniSizeMode", "lastVisitDate", "seeded", "createdAt", "updatedAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "A study objective on the user's Reading Room checklist.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "text": {
+          "type": "string",
+          "description": "Short objective title.",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "done": {
+          "type": "boolean",
+          "description": "Completion flag."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether this objective is spotlighted on the timer stage."
+        },
+        "category": {
+          "type": "string",
+          "description": "Daily ratio category.",
+          "enum": ["professional", "personal"]
+        },
+        "date": {
+          "type": "string",
+          "description": "Assigned YYYY-MM-DD date key.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "completedAt": {
+          "type": "string",
+          "description": "Optional completion date key YYYY-MM-DD or empty string.",
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["ownerId", "text", "done", "active", "category", "date", "createdAt", "updatedAt"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "A completed study timer session recorded in the user's analytics log.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date key YYYY-MM-DD when the session completed.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "completedAt": {
+          "type": "string",
+          "description": "24-hour HH:mm completion time.",
+          "minLength": 4,
+          "maxLength": 10
+        },
+        "mode": {
+          "type": "string",
+          "description": "Timer mode completed.",
+          "enum": ["focus", "short", "long"]
+        },
+        "minutes": {
+          "type": "integer",
+          "description": "Duration in minutes (1 to 240)."
+        },
+        "objective": {
+          "type": "string",
+          "description": "Active objective worked on during this session.",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["ownerId", "date", "completedAt", "mode", "minutes", "objective", "createdAt"]
+    },
+    "TaskHistoryEntry": {
+      "title": "TaskHistoryEntry",
+      "description": "An archived completed objective counted in the Points Dashboard ledger.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated owner UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date key YYYY-MM-DD when the objective was completed.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "text": {
+          "type": "string",
+          "description": "Completed objective title.",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "category": {
+          "type": "string",
+          "description": "Category determining point value.",
+          "enum": ["professional", "personal"]
+        },
+        "points": {
+          "type": "integer",
+          "description": "Points awarded (15 for professional, 10 for personal)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["ownerId", "date", "text", "category", "points", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Private user workspace metadata and preferences. Only accessible by the owning user."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Owner-isolated active and completed study tasks."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "Owner-isolated completed focus/break session records."
+    },
+    "/users/{userId}/history/{entryId}": {
+      "schema": { "$ref": "#/entities/TaskHistoryEntry" },
+      "description": "Owner-isolated historical completed objective records for the Points Dashboard."
+    }
+  }
+}

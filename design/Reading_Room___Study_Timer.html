@@ -1,0 +1,1727 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading Room — Study Timer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="485813fcad54db5c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#626200',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8D83B',
+        'light-on-primary-container': '#5D5D00',
+        'light-secondary': '#006A6A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#61F5F4',
+        'light-on-secondary-container': '#006E6E',
+        'light-tertiary': '#A800AB',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFBCF5',
+        'light-on-tertiary-container': '#A000A3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#FAFAF2',
+        'light-on-background': '#1B1C18',
+        'light-surface': '#FAFAF2',
+        'light-surface-dim': '#DBDAD3',
+        'light-surface-bright': '#FAFAF2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4EC',
+        'light-surface-container': '#EFEEE6',
+        'light-surface-container-high': '#E9E8E1',
+        'light-surface-container-highest': '#E3E3DB',
+        'light-on-surface': '#1B1C18',
+        'light-surface-variant': '#E6E3C9',
+        'light-on-surface-variant': '#484835',
+        'light-outline': '#797862',
+        'light-outline-variant': '#CAC7AE',
+        'light-inverse-surface': '#2F312C',
+        'light-inverse-on-surface': '#F2F1E9',
+        'light-inverse-primary': '#CDCD2F',
+        'dark-primary': '#F5F556',
+        'dark-on-primary': '#323200',
+        'dark-primary-container': '#D8D83B',
+        'dark-on-primary-container': '#5D5D00',
+        'dark-secondary': '#43DEDE',
+        'dark-on-secondary': '#003737',
+        'dark-secondary-container': '#00C1C2',
+        'dark-on-secondary-container': '#004A4A',
+        'dark-tertiary': '#FFE7F7',
+        'dark-on-tertiary': '#5B005C',
+        'dark-tertiary-container': '#FFBCF5',
+        'dark-on-tertiary-container': '#A000A3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#121410',
+        'dark-on-background': '#E3E3DB',
+        'dark-surface': '#121410',
+        'dark-surface-dim': '#121410',
+        'dark-surface-bright': '#383A35',
+        'dark-surface-container-lowest': '#0D0F0B',
+        'dark-surface-container-low': '#1B1C18',
+        'dark-surface-container': '#1F201C',
+        'dark-surface-container-high': '#292B26',
+        'dark-surface-container-highest': '#343530',
+        'dark-on-surface': '#E3E3DB',
+        'dark-surface-variant': '#484835',
+        'dark-on-surface-variant': '#CAC7AE',
+        'dark-outline': '#93927B',
+        'dark-outline-variant': '#484835',
+        'dark-inverse-surface': '#E3E3DB',
+        'dark-inverse-on-surface': '#2F312C',
+        'dark-inverse-primary': '#626200',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Source Code Pro"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-2px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-1px', fontWeight: '500' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .chrono-stage-bg {
+      background: linear-gradient(135deg, rgba(216, 216, 59, 0.14) 0%, rgba(59, 216, 216, 0.10) 55%, rgba(216, 59, 216, 0.08) 100%);
+    }
+    .triadic-bar-1 { background-color: #D8D83B; }
+    .triadic-bar-2 { background-color: #3BD8D8; }
+    .triadic-bar-3 { background-color: #D83BD8; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen w-full bg-light-surface text-light-on-surface flex flex-col">
+
+    <!-- Top Command & Background Persistence Bar -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+            </span>
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Reading Room</h1>
+          </div>
+
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant">
+            <a href="StudyTimer.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">timer</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Reading Room</span>
+            </a>
+            <a href="../focus-analytics/FocusAnalytics.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Focus Analytics</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Streak Momentum Badge -->
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-tertiary-container text-light-on-tertiary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_fire_department</span>
+            <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">12d Streak</span>
+          </div>
+
+          <!-- Background Persistence Status -->
+          <div id="persistence-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container border border-light-outline-variant">
+            <span id="persistence-dot" class="inline-block w-2 h-2 rounded-full bg-light-primary"></span>
+            <span id="persistence-label" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Background Sync Ready</span>
+          </div>
+
+          <!-- Pop Out Mini-Timer (Document PiP / Floating Window) -->
+          <button id="pip-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_in_picture_alt</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Pop Out Timer</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Tier Architectural Studio Layout -->
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-md md:px-page-margin pt-gutter-lg md:pt-gutter-xl pb-32 flex flex-col gap-gutter-lg">
+
+      <!-- TOP TIER (12 cols): Hero Focus Stage -->
+      <section aria-label="Study Timer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Session Mode & Duration Presets -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Session mode">
+            <button data-mode="focus" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="mode-chip inline-flex items-center px-gutter-md py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container border border-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Focus Block</span>
+            </button>
+            <button data-mode="short" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="mode-chip inline-flex items-center px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Short Break</span>
+            </button>
+            <button data-mode="long" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="mode-chip inline-flex items-center px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Long Break</span>
+            </button>
+          </div>
+
+          <!-- Duration Presets -->
+          <div class="flex items-center gap-gutter-xs" role="group" aria-label="Duration presets">
+            <button data-minutes="25" type="button" class="preset-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer">
+              <span class="font-display text-label-sm tabular-nums" data-design-text-token="label-sm">25m</span>
+            </button>
+            <button data-minutes="50" type="button" class="preset-btn px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container border border-light-primary transition-colors duration-state-change cursor-pointer">
+              <span class="font-display text-label-sm tabular-nums" data-design-text-token="label-sm">50m</span>
+            </button>
+            <button data-minutes="90" type="button" class="preset-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer">
+              <span class="font-display text-label-sm tabular-nums" data-design-text-token="label-sm">90m</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Split Horizontal Chronometer Stage (7/5) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Left/Center 7 Cols: Triadic Split-Deck Chronometer Instrument -->
+          <div class="lg:col-span-7 chrono-stage-bg rounded-lg border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+            <!-- Triadic Color Signature Ribbon -->
+            <div class="grid grid-cols-3 h-1.5 w-full" aria-hidden="true">
+              <div class="triadic-bar-1"></div>
+              <div class="triadic-bar-2"></div>
+              <div class="triadic-bar-3"></div>
+            </div>
+
+            <div class="p-gutter-lg flex flex-col justify-between gap-gutter-lg flex-1">
+              <!-- Instrument Top Meta Row -->
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="dial-status-label" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary tracking-wider uppercase" data-design-text-token="label-sm">Focus · Ready</span>
+                <span id="dial-pct-label" class="font-display text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">0% elapsed</span>
+              </div>
+
+              <!-- Split-Block Digital Chronometer + Steppers -->
+              <div class="flex items-center justify-center gap-gutter-md md:gap-gutter-lg">
+                <button id="minus-5-btn" type="button" aria-label="Subtract 5 minutes" class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container hover:border-light-secondary transition-colors duration-state-change cursor-pointer shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                </button>
+
+                <div class="flex items-center gap-gutter-sm sm:gap-gutter-md" aria-live="polite">
+                  <!-- Minutes Cell -->
+                  <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-md flex flex-col items-center gap-gutter-xs min-w-28 sm:min-w-32">
+                    <span id="timer-mins" class="font-display text-headline-lg md:text-display-lg text-light-on-surface tabular-nums select-none" data-design-text-token="display-lg">50</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Min</span>
+                  </div>
+
+                  <span class="font-display text-headline-lg md:text-display-lg text-light-primary select-none" aria-hidden="true">:</span>
+
+                  <!-- Seconds Cell -->
+                  <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-md flex flex-col items-center gap-gutter-xs min-w-28 sm:min-w-32">
+                    <span id="timer-secs" class="font-display text-headline-lg md:text-display-lg text-light-on-surface tabular-nums select-none" data-design-text-token="display-lg">00</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Sec</span>
+                  </div>
+                </div>
+
+                <button id="plus-5-btn" type="button" aria-label="Add 5 minutes" class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-secondary-container hover:text-light-on-secondary-container hover:border-light-secondary transition-colors duration-state-change cursor-pointer shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <!-- 12-Segment Precision Chronometer Ruler -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div id="chrono-segments" class="grid grid-cols-12 gap-gutter-xs" aria-hidden="true">
+                  <div class="chrono-seg h-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"></div>
+                  <div class="chrono-seg h-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"></div>
+                  <div class="chrono-seg h-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"></div>
+                  <div class="chrono-seg h-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"></div>
+                  <div class="chrono-seg h-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"></div>
+                  <div class="chrono-seg h-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"></div>
+                  <div class="chrono-seg h-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"></div>
+                  <div class="chrono-seg h-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"></div>
+                  <div class="chrono-seg h-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"></div>
+                  <div class="chrono-seg h-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"></div>
+                  <div class="chrono-seg h-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"></div>
+                  <div class="chrono-seg h-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant"></div>
+                </div>
+                <span id="timer-display" class="sr-only">50:00</span>
+              </div>
+
+              <!-- Chronometer Direct Controls -->
+              <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-xs">
+                <button id="hero-start-pause-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span id="hero-start-pause-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                  <span id="hero-start-pause-text" class="font-label text-label-lg" data-design-text-token="label-lg">Start Focus</span>
+                </button>
+
+                <button id="hero-reset-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Reset</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Session Momentum & Objective Spotlight -->
+          <div class="lg:col-span-5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Active Objective Spotlight -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Active Objective</span>
+                <div class="flex items-start gap-gutter-sm p-gutter-md rounded bg-light-surface-container border border-light-outline-variant">
+                  <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">target</span>
+                  <span id="active-objective-label" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Implement Raft leader election state machine</span>
+                </div>
+              </div>
+
+              <!-- Daily Block Momentum -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Daily Block Momentum</span>
+                  <span class="font-display text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">Today: 3 / 5 blocks</span>
+                </div>
+                <div class="grid grid-cols-5 gap-gutter-xs" aria-label="3 of 5 daily blocks completed">
+                  <div class="h-2.5 rounded-sm bg-light-primary-container border border-light-primary"></div>
+                  <div class="h-2.5 rounded-sm bg-light-secondary-container border border-light-secondary"></div>
+                  <div class="h-2.5 rounded-sm bg-light-tertiary-container border border-light-tertiary"></div>
+                  <div class="h-2.5 rounded-sm bg-light-surface-container-highest"></div>
+                  <div class="h-2.5 rounded-sm bg-light-surface-container-highest"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Linear Progress & Primary Controls -->
+            <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container-highest overflow-hidden">
+                <div id="timer-progress" class="h-full w-0 bg-light-primary transition-colors duration-state-change"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <button id="start-pause-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span id="start-pause-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                    <span id="start-pause-text" class="font-label text-label-lg" data-design-text-token="label-lg">Start Focus</span>
+                  </button>
+
+                  <button id="reset-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Reset Timer</span>
+                  </button>
+                </div>
+
+                <span class="font-display text-label-sm text-light-on-surface-variant tabular-nums hidden sm:inline" data-design-text-token="label-sm">Space · M</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- BOTTOM TIER (5/7 split): Checklist + 2x3 Acoustic Studio Rack -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left 5 Cols: Study Checklist ("Today's Pages") -->
+        <section aria-label="Study Checklist" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Today&#39;s Pages</h2>
+                <span id="today-points-badge" class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-display text-label-sm tabular-nums" data-design-text-token="label-sm">+15 pts</span>
+              </div>
+              <p id="checklist-summary" class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">1 of 4 objectives complete</p>
+            </div>
+            <button id="clear-completed-btn" type="button" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change cursor-pointer shrink-0">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Clear Done</span>
+            </button>
+          </header>
+
+          <!-- Daily 3:5 Professional / 2:5 Personal Ratio & Rewards -->
+          <div class="rounded bg-light-surface-container border border-light-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+              <span id="ratio-pro-label" class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">Pro 3:5 · 1/3</span>
+              <span id="ratio-per-label" class="font-label text-label-sm text-light-tertiary tabular-nums" data-design-text-token="label-sm">Personal 2:5 · 0/2</span>
+              <span id="ratio-bonus-pill" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Bonus: +25 pts</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1 h-2" aria-hidden="true">
+              <div id="ratio-pro-bar" class="col-span-3 rounded-sm bg-light-surface-container-highest overflow-hidden">
+                <div id="ratio-pro-fill" class="h-full w-1/3 bg-light-primary transition-all duration-state-change"></div>
+              </div>
+              <div id="ratio-per-bar" class="col-span-2 rounded-sm bg-light-surface-container-highest overflow-hidden">
+                <div id="ratio-per-fill" class="h-full w-0 bg-light-tertiary transition-all duration-state-change"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add Objective Input + Category Selector -->
+          <form id="add-task-form" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <input id="new-task-input" type="text" placeholder="Add a study objective..." aria-label="Add a study objective" class="flex-1 min-w-0 rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="add-task-btn" type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-state-change cursor-pointer shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Add</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-gutter-xs" role="group" aria-label="Task category">
+              <button id="task-cat-pro" type="button" aria-pressed="true" class="px-gutter-sm py-1 rounded bg-light-secondary-container text-light-on-secondary-container border border-light-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer">Professional (+15 pts)</button>
+              <button id="task-cat-per" type="button" aria-pressed="false" class="px-gutter-sm py-1 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high font-label text-label-sm transition-colors duration-state-change cursor-pointer">Personal (+10 pts)</button>
+            </div>
+          </form>
+
+          <!-- Checklist Items -->
+          <ul id="checklist-items" class="flex flex-col gap-gutter-xs">
+            <!-- Rendered by JS -->
+          </ul>
+        </section>
+
+        <!-- Right 7 Cols: Acoustic Layer 2x3 Bento Console -->
+        <aside aria-label="Acoustic Layer" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-7 rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Acoustic Layer</h2>
+              <p id="audio-status-text" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Soundscape muted · Toggle to begin</p>
+            </div>
+
+            <!-- Master Sound Toggle -->
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <span id="master-toggle-text" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Audio Off</span>
+              <button id="master-audio-toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle all focus sounds" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-light-surface-container-highest border border-light-outline-variant p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span id="master-toggle-thumb" class="pointer-events-none inline-block h-4.5 w-4.5 translate-x-0 rounded-full bg-light-on-surface-variant transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </label>
+          </header>
+
+          <!-- Quick Acoustic Scenes -->
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Soundscape presets">
+            <button data-scene="rainy-study" type="button" class="scene-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Rainy Study</span>
+            </button>
+            <button data-scene="quiet-library" type="button" class="scene-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Quiet Library</span>
+            </button>
+            <button data-scene="white-mask" type="button" class="scene-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Pure White Noise</span>
+            </button>
+            <button data-scene="silence" type="button" class="scene-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Mute All</span>
+            </button>
+          </div>
+
+          <!-- 2x3 Bento Console Grid for 6 Sound Channels -->
+          <div id="sound-channels" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Background Audio Guarantee Note -->
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Synthesized locally · Zero external streams</span>
+            <span id="active-channels-count" class="font-display text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">2 armed</span>
+          </footer>
+        </aside>
+
+      </div>
+
+    </main>
+
+    <!-- Active Study Session Floating Mini Timer Overlay -->
+    <aside id="floating-mini-timer" aria-label="Active Study Session Floating Mini Timer" class="fixed bottom-6 right-6 z-50 w-80 rounded-lg bg-light-surface-container-lowest border border-light-primary shadow-xl p-gutter-md flex flex-col gap-gutter-sm transition-all duration-state-change">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span id="mini-status-dot" class="inline-block w-2 h-2 rounded-full bg-light-primary"></span>
+          <span id="mini-status-label" class="font-label text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">Active Session</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <button id="mini-pip-btn" type="button" aria-label="Pop out active session outside this site" title="View outside site (Picture-in-Picture)" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_in_picture_alt</span>
+          </button>
+          <button id="mini-size-btn" type="button" aria-label="Maximize active session clock" title="Maximize clock" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change cursor-pointer">
+            <span id="mini-size-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_full</span>
+          </button>
+          <button id="mini-collapse-btn" type="button" aria-label="Minimize active session clock" title="Minimize clock" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change cursor-pointer">
+            <span id="mini-collapse-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact / Normal Clock Row -->
+      <div id="mini-compact-row" class="flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col">
+          <span id="mini-timer-clock" class="font-display text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">50:00</span>
+          <span id="mini-timer-mode" class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Focus Block · Ready</span>
+        </div>
+        <button id="mini-timer-toggle" type="button" aria-label="Start or pause active study session" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-state-change cursor-pointer shrink-0">
+          <span id="mini-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+        </button>
+      </div>
+
+      <!-- Maximized Circular Clock Object (shown when maximized) -->
+      <div id="mini-max-clock-panel" hidden class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center gap-gutter-md">
+        <!-- Circular Clock Dial -->
+        <div class="relative w-56 h-56 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 220 220" class="w-full h-full" aria-hidden="true">
+            <!-- Outer Clock Bezel -->
+            <circle cx="110" cy="110" r="105" fill="#FAFAF2" stroke="#CAC7AE" stroke-width="2"></circle>
+            <!-- Track Ring -->
+            <circle cx="110" cy="110" r="95" fill="#FFFFFF" stroke="#E3E3DB" stroke-width="8"></circle>
+            <!-- Progress Arc (circumference = 2 * pi * 95 = 596.9) -->
+            <circle id="mini-clock-ring" cx="110" cy="110" r="95" fill="none" stroke="#626200" stroke-width="8" stroke-linecap="round" stroke-dasharray="596.9" stroke-dashoffset="596.9" transform="rotate(-90 110 110)"></circle>
+            <!-- 12 Clock Hour Ticks -->
+            <g stroke="#797862" stroke-linecap="round">
+              <line x1="110" y1="22" x2="110" y2="32" stroke-width="2.5"></line>
+              <line x1="110" y1="22" x2="110" y2="28" stroke-width="1.5" transform="rotate(30 110 110)"></line>
+              <line x1="110" y1="22" x2="110" y2="28" stroke-width="1.5" transform="rotate(60 110 110)"></line>
+              <line x1="110" y1="22" x2="110" y2="32" stroke-width="2.5" transform="rotate(90 110 110)"></line>
+              <line x1="110" y1="22" x2="110" y2="28" stroke-width="1.5" transform="rotate(120 110 110)"></line>
+              <line x1="110" y1="22" x2="110" y2="28" stroke-width="1.5" transform="rotate(150 110 110)"></line>
+              <line x1="110" y1="22" x2="110" y2="32" stroke-width="2.5" transform="rotate(180 110 110)"></line>
+              <line x1="110" y1="22" x2="110" y2="28" stroke-width="1.5" transform="rotate(210 110 110)"></line>
+              <line x1="110" y1="22" x2="110" y2="28" stroke-width="1.5" transform="rotate(240 110 110)"></line>
+              <line x1="110" y1="22" x2="110" y2="32" stroke-width="2.5" transform="rotate(270 110 110)"></line>
+              <line x1="110" y1="22" x2="110" y2="28" stroke-width="1.5" transform="rotate(300 110 110)"></line>
+              <line x1="110" y1="22" x2="110" y2="28" stroke-width="1.5" transform="rotate(330 110 110)"></line>
+            </g>
+            <!-- Rotating Clock Hand Pointer -->
+            <g id="mini-clock-hand" transform="rotate(0 110 110)">
+              <polygon points="110,16 105,27 115,27" fill="#A800AB"></polygon>
+            </g>
+          </svg>
+
+          <!-- Center Clock Face: ON/OFF Switch + Countdown + Mode -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center gap-gutter-xs px-7 text-center">
+            <button id="mini-clock-power-btn" type="button" role="switch" aria-checked="false" aria-label="Toggle active session timer on or off" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full border bg-light-surface-container text-light-on-surface-variant border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer">
+              <span id="mini-clock-power-dot" class="inline-block w-2 h-2 rounded-full bg-light-outline"></span>
+              <span id="mini-clock-power-text" class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Timer Off</span>
+            </button>
+
+            <span id="mini-max-clock" class="font-display text-headline-lg text-light-on-surface tabular-nums leading-none" data-design-text-token="headline-lg">50:00</span>
+            <span id="mini-max-mode" class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Focus Block · Ready</span>
+          </div>
+        </div>
+
+        <!-- Clock Footer Controls -->
+        <div class="w-full flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+          <div class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">schedule</span>
+            <span id="mini-wall-clock" class="font-display text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">--:--</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs">
+            <button id="mini-max-toggle-btn" type="button" aria-label="Turn active session timer on or off" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-state-change cursor-pointer">
+              <span id="mini-max-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            </button>
+            <button id="mini-max-reset-btn" type="button" aria-label="Reset active session timer" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Reset</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mini-timer-details" class="flex flex-col gap-gutter-xs">
+        <div class="w-full h-1.5 rounded-full bg-light-surface-container-highest overflow-hidden">
+          <div id="mini-timer-progress" class="h-full w-0 bg-light-primary transition-colors duration-state-change"></div>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">target</span>
+          <span id="mini-timer-objective" class="font-body text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">Implement Raft leader election state machine</span>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      // --- Safe Storage Helpers ---
+      function loadState(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function saveState(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      // --- Timer State & Background Worker Persistence ---
+      var MODES = {
+        focus: { label: 'Focus Block', minutes: 50 },
+        short: { label: 'Short Break', minutes: 10 },
+        long: { label: 'Long Break', minutes: 20 }
+      };
+
+      var timerState = loadState('reading_room_timer', {
+        mode: 'focus',
+        totalSeconds: 50 * 60,
+        remainingSeconds: 50 * 60,
+        running: false,
+        endTime: null
+      });
+
+      if (timerState.running && timerState.endTime) {
+        var diff = Math.max(0, Math.ceil((timerState.endTime - Date.now()) / 1000));
+        timerState.remainingSeconds = diff;
+        if (diff === 0) {
+          timerState.running = false;
+          timerState.endTime = null;
+        }
+      }
+
+      var timerWorker = null;
+      try {
+        var workerCode = [
+          'var iv = null;',
+          'self.onmessage = function(e) {',
+          '  if (e.data === "start") {',
+          '    if (iv) clearInterval(iv);',
+          '    iv = setInterval(function() { self.postMessage("tick"); }, 250);',
+          '  } else if (e.data === "stop") {',
+          '    if (iv) { clearInterval(iv); iv = null; }',
+          '  }',
+          '};'
+        ].join('\n');
+        var blob = new Blob([workerCode], { type: 'application/javascript' });
+        timerWorker = new Worker(URL.createObjectURL(blob));
+        timerWorker.onmessage = function () {
+          onTick();
+        };
+        timerWorker.onerror = function () {
+          timerWorker = null;
+        };
+      } catch (e) {
+        timerWorker = null;
+      }
+
+      // Always keep a main-thread heartbeat so countdown works even in file:// or sandboxed iframes
+      setInterval(function () {
+        if (timerState.running) onTick();
+      }, 250);
+
+      var timerDisplayEl = document.getElementById('timer-display');
+      var timerProgressEl = document.getElementById('timer-progress');
+      var startPauseBtn = document.getElementById('start-pause-btn');
+      var startPauseIcon = document.getElementById('start-pause-icon');
+      var startPauseText = document.getElementById('start-pause-text');
+      var resetBtn = document.getElementById('reset-btn');
+      var heroStartPauseBtn = document.getElementById('hero-start-pause-btn');
+      var heroStartPauseIcon = document.getElementById('hero-start-pause-icon');
+      var heroStartPauseText = document.getElementById('hero-start-pause-text');
+      var heroResetBtn = document.getElementById('hero-reset-btn');
+      var persistenceDot = document.getElementById('persistence-dot');
+      var persistenceLabel = document.getElementById('persistence-label');
+      var pipBtn = document.getElementById('pip-btn');
+      var pipWindow = null;
+
+      function formatTime(secs) {
+        var m = Math.floor(secs / 60);
+        var s = secs % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      var timerMinsEl = document.getElementById('timer-mins');
+      var timerSecsEl = document.getElementById('timer-secs');
+      var chronoSegs = document.querySelectorAll('#chrono-segments .chrono-seg');
+      var dialStatusEl = document.getElementById('dial-status-label');
+      var dialPctEl = document.getElementById('dial-pct-label');
+
+      var floatingMiniTimerEl = document.getElementById('floating-mini-timer');
+      var miniCompactRowEl = document.getElementById('mini-compact-row');
+      var miniMaxPanelEl = document.getElementById('mini-max-clock-panel');
+      var miniClockEl = document.getElementById('mini-timer-clock');
+      var miniModeEl = document.getElementById('mini-timer-mode');
+      var miniStatusDotEl = document.getElementById('mini-status-dot');
+      var miniStatusLabelEl = document.getElementById('mini-status-label');
+      var miniToggleBtn = document.getElementById('mini-timer-toggle');
+      var miniToggleIcon = document.getElementById('mini-toggle-icon');
+      var miniProgressEl = document.getElementById('mini-timer-progress');
+      var miniObjectiveEl = document.getElementById('mini-timer-objective');
+      var miniCollapseBtn = document.getElementById('mini-collapse-btn');
+      var miniCollapseIcon = document.getElementById('mini-collapse-icon');
+      var miniSizeBtn = document.getElementById('mini-size-btn');
+      var miniSizeIcon = document.getElementById('mini-size-icon');
+      var miniDetailsEl = document.getElementById('mini-timer-details');
+      var miniWallClockEl = document.getElementById('mini-wall-clock');
+      var miniClockPowerBtn = document.getElementById('mini-clock-power-btn');
+      var miniClockPowerDot = document.getElementById('mini-clock-power-dot');
+      var miniClockPowerText = document.getElementById('mini-clock-power-text');
+      var miniMaxClockEl = document.getElementById('mini-max-clock');
+      var miniMaxModeEl = document.getElementById('mini-max-mode');
+      var miniMaxToggleBtn = document.getElementById('mini-max-toggle-btn');
+      var miniMaxToggleIcon = document.getElementById('mini-max-toggle-icon');
+      var miniMaxResetBtn = document.getElementById('mini-max-reset-btn');
+      var miniClockRingEl = document.getElementById('mini-clock-ring');
+      var miniClockHandEl = document.getElementById('mini-clock-hand');
+      var miniSizeMode = loadState('reading_room_mini_size', 'normal');
+      if (miniSizeMode !== 'minimized' && miniSizeMode !== 'normal' && miniSizeMode !== 'maximized') {
+        miniSizeMode = 'normal';
+      }
+
+      function updateWallClock() {
+        if (!miniWallClockEl) return;
+        try {
+          miniWallClockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        } catch (e) {}
+      }
+      updateWallClock();
+      setInterval(updateWallClock, 1000);
+
+      function applyMiniSizeMode() {
+        if (!floatingMiniTimerEl) return;
+        if (miniSizeMode === 'maximized') {
+          floatingMiniTimerEl.className = 'fixed bottom-6 right-6 z-50 w-96 max-w-[calc(100vw-3rem)] rounded-lg chrono-stage-bg border-2 border-light-primary shadow-xl p-gutter-lg flex flex-col gap-gutter-md transition-all duration-state-change';
+          if (miniCompactRowEl) miniCompactRowEl.hidden = true;
+          if (miniMaxPanelEl) miniMaxPanelEl.hidden = false;
+          if (miniDetailsEl) miniDetailsEl.hidden = false;
+          if (miniSizeIcon) miniSizeIcon.textContent = 'close_fullscreen';
+          if (miniSizeBtn) miniSizeBtn.setAttribute('aria-label', 'Restore active session clock size');
+          if (miniCollapseIcon) miniCollapseIcon.textContent = 'expand_more';
+          if (miniCollapseBtn) miniCollapseBtn.setAttribute('aria-label', 'Minimize active session clock');
+        } else if (miniSizeMode === 'minimized') {
+          floatingMiniTimerEl.className = 'fixed bottom-6 right-6 z-50 w-64 rounded-lg bg-light-surface-container-lowest border border-light-primary shadow-xl p-gutter-sm flex flex-col gap-gutter-xs transition-all duration-state-change';
+          if (miniCompactRowEl) miniCompactRowEl.hidden = false;
+          if (miniMaxPanelEl) miniMaxPanelEl.hidden = true;
+          if (miniDetailsEl) miniDetailsEl.hidden = true;
+          if (miniSizeIcon) miniSizeIcon.textContent = 'open_in_full';
+          if (miniSizeBtn) miniSizeBtn.setAttribute('aria-label', 'Maximize active session clock');
+          if (miniCollapseIcon) miniCollapseIcon.textContent = 'expand_less';
+          if (miniCollapseBtn) miniCollapseBtn.setAttribute('aria-label', 'Expand active session clock');
+        } else {
+          floatingMiniTimerEl.className = 'fixed bottom-6 right-6 z-50 w-80 rounded-lg bg-light-surface-container-lowest border border-light-primary shadow-xl p-gutter-md flex flex-col gap-gutter-sm transition-all duration-state-change';
+          if (miniCompactRowEl) miniCompactRowEl.hidden = false;
+          if (miniMaxPanelEl) miniMaxPanelEl.hidden = true;
+          if (miniDetailsEl) miniDetailsEl.hidden = false;
+          if (miniSizeIcon) miniSizeIcon.textContent = 'open_in_full';
+          if (miniSizeBtn) miniSizeBtn.setAttribute('aria-label', 'Maximize active session clock');
+          if (miniCollapseIcon) miniCollapseIcon.textContent = 'expand_more';
+          if (miniCollapseBtn) miniCollapseBtn.setAttribute('aria-label', 'Minimize active session clock');
+        }
+        saveState('reading_room_mini_size', miniSizeMode);
+      }
+      applyMiniSizeMode();
+
+      if (miniSizeBtn) {
+        miniSizeBtn.addEventListener('click', function () {
+          miniSizeMode = miniSizeMode === 'maximized' ? 'normal' : 'maximized';
+          applyMiniSizeMode();
+        });
+      }
+
+      if (miniCollapseBtn) {
+        miniCollapseBtn.addEventListener('click', function () {
+          miniSizeMode = miniSizeMode === 'minimized' ? 'normal' : 'minimized';
+          applyMiniSizeMode();
+        });
+      }
+
+      if (miniToggleBtn) {
+        miniToggleBtn.addEventListener('click', function () {
+          if (timerState.running) pauseTimer();
+          else startTimer();
+        });
+      }
+
+      if (miniClockPowerBtn) {
+        miniClockPowerBtn.addEventListener('click', function () {
+          if (timerState.running) pauseTimer();
+          else startTimer();
+        });
+      }
+
+      if (miniMaxToggleBtn) {
+        miniMaxToggleBtn.addEventListener('click', function () {
+          if (timerState.running) pauseTimer();
+          else startTimer();
+        });
+      }
+
+      if (miniMaxResetBtn) {
+        miniMaxResetBtn.addEventListener('click', resetTimer);
+      }
+
+      function renderTimer() {
+        var formatted = formatTime(timerState.remainingSeconds);
+        var parts = formatted.split(':');
+        timerDisplayEl.textContent = formatted;
+        if (timerMinsEl) timerMinsEl.textContent = parts[0];
+        if (timerSecsEl) timerSecsEl.textContent = parts[1];
+
+        var pct = timerState.totalSeconds > 0
+          ? ((timerState.totalSeconds - timerState.remainingSeconds) / timerState.totalSeconds) * 100
+          : 0;
+        var clampedPct = Math.min(100, Math.max(0, pct));
+        timerProgressEl.style.width = clampedPct + '%';
+
+        var activeSegs = Math.round((clampedPct / 100) * chronoSegs.length);
+        chronoSegs.forEach(function (seg, idx) {
+          if (idx < activeSegs) {
+            var segColor = idx < 4 ? 'bg-light-primary-container border-light-primary' : (idx < 8 ? 'bg-light-secondary-container border-light-secondary' : 'bg-light-tertiary-container border-light-tertiary');
+            seg.className = 'chrono-seg h-2 rounded-sm border ' + segColor;
+          } else {
+            seg.className = 'chrono-seg h-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant';
+          }
+        });
+        if (dialPctEl) {
+          dialPctEl.textContent = Math.round(clampedPct) + '% elapsed';
+        }
+        if (dialStatusEl) {
+          var modeLabel = MODES[timerState.mode].label.replace(' Block', '').toUpperCase();
+          dialStatusEl.textContent = modeLabel + ' · ' + (timerState.running ? 'ACTIVE' : 'READY');
+        }
+
+        if (miniClockEl) miniClockEl.textContent = formatted;
+        if (miniMaxClockEl) miniMaxClockEl.textContent = formatted;
+        if (miniClockRingEl) {
+          var ringCirc = 596.9;
+          miniClockRingEl.setAttribute('stroke-dashoffset', String(ringCirc * (1 - clampedPct / 100)));
+          miniClockRingEl.setAttribute('stroke', timerState.running ? '#A800AB' : '#626200');
+        }
+        if (miniClockHandEl) {
+          var handDeg = (clampedPct / 100) * 360;
+          miniClockHandEl.setAttribute('transform', 'rotate(' + handDeg.toFixed(1) + ' 110 110)');
+        }
+        if (miniProgressEl) miniProgressEl.style.width = clampedPct + '%';
+        var miniSubText = MODES[timerState.mode].label + ' · ' + (timerState.running ? 'Running' : 'Ready');
+        if (miniModeEl) miniModeEl.textContent = miniSubText;
+        if (miniMaxModeEl) miniMaxModeEl.textContent = miniSubText;
+        if (miniToggleIcon) miniToggleIcon.textContent = timerState.running ? 'pause' : 'play_arrow';
+        if (miniMaxToggleIcon) miniMaxToggleIcon.textContent = timerState.running ? 'pause' : 'play_arrow';
+        if (miniClockPowerBtn) {
+          miniClockPowerBtn.setAttribute('aria-checked', timerState.running ? 'true' : 'false');
+          miniClockPowerBtn.className = timerState.running
+            ? 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border bg-light-tertiary-container text-light-on-tertiary-container border-light-tertiary hover:opacity-90 transition-colors duration-state-change cursor-pointer'
+            : 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border bg-light-surface-container text-light-on-surface-variant border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer';
+        }
+        if (miniClockPowerDot) {
+          miniClockPowerDot.className = timerState.running
+            ? 'inline-block w-2 h-2 rounded-full bg-light-tertiary animate-pulse'
+            : 'inline-block w-2 h-2 rounded-full bg-light-outline';
+        }
+        if (miniClockPowerText) {
+          miniClockPowerText.textContent = timerState.running ? 'Timer On' : 'Timer Off';
+        }
+        if (miniStatusDotEl) {
+          miniStatusDotEl.className = timerState.running
+            ? 'inline-block w-2 h-2 rounded-full bg-light-tertiary animate-pulse'
+            : 'inline-block w-2 h-2 rounded-full bg-light-primary';
+        }
+        if (miniStatusLabelEl) {
+          miniStatusLabelEl.textContent = timerState.running ? 'Session Live' : 'Active Session';
+          miniStatusLabelEl.className = timerState.running
+            ? 'font-label text-label-sm text-light-tertiary uppercase tracking-wider'
+            : 'font-label text-label-sm text-light-primary uppercase tracking-wider';
+        }
+
+        if (timerState.running) {
+          startPauseIcon.textContent = 'pause';
+          startPauseText.textContent = 'Pause Timer';
+          if (heroStartPauseIcon) heroStartPauseIcon.textContent = 'pause';
+          if (heroStartPauseText) heroStartPauseText.textContent = 'Pause Timer';
+          persistenceDot.className = 'inline-block w-2 h-2 rounded-full bg-light-tertiary';
+          persistenceLabel.textContent = 'Running Across Tabs';
+          document.title = formatted + ' · Reading Room';
+        } else {
+          var idleLabel = timerState.remainingSeconds < timerState.totalSeconds && timerState.remainingSeconds > 0
+            ? 'Resume Focus'
+            : 'Start Focus';
+          startPauseIcon.textContent = 'play_arrow';
+          startPauseText.textContent = idleLabel;
+          if (heroStartPauseIcon) heroStartPauseIcon.textContent = 'play_arrow';
+          if (heroStartPauseText) heroStartPauseText.textContent = idleLabel;
+          persistenceDot.className = 'inline-block w-2 h-2 rounded-full bg-light-primary';
+          persistenceLabel.textContent = 'Background Sync Ready';
+          document.title = 'Reading Room — Study Timer';
+        }
+
+        if (pipWindow && !pipWindow.closed) {
+          var pipClock = pipWindow.document.getElementById('pip-clock');
+          if (pipClock) pipClock.textContent = formatted;
+          var pipBtnEl = pipWindow.document.getElementById('pip-toggle');
+          if (pipBtnEl) {
+            pipBtnEl.textContent = timerState.running ? 'Timer On · Pause' : 'Timer Off · Start';
+            pipBtnEl.style.background = timerState.running ? '#A800AB' : '#626200';
+          }
+          var pipRing = pipWindow.document.getElementById('pip-ring');
+          if (pipRing) {
+            var pCirc = 439.8;
+            pipRing.setAttribute('stroke-dashoffset', String(pCirc * (1 - clampedPct / 100)));
+            pipRing.setAttribute('stroke', timerState.running ? '#A800AB' : '#626200');
+          }
+          var pipHand = pipWindow.document.getElementById('pip-hand');
+          if (pipHand) {
+            pipHand.setAttribute('transform', 'rotate(' + ((clampedPct / 100) * 360).toFixed(1) + ' 85 85)');
+          }
+          var pipObj = pipWindow.document.getElementById('pip-obj');
+          if (pipObj && activeObjectiveLabel) pipObj.textContent = activeObjectiveLabel.textContent;
+        }
+      }
+
+      function playCompletionChime() {
+        try {
+          var ctx = ensureAudioContext();
+          var now = ctx.currentTime;
+          [523.25, 659.25, 783.99].forEach(function (freq, idx) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.14 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.9);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.95);
+          });
+        } catch (e) {}
+      }
+
+      function onTick() {
+        if (!timerState.running || !timerState.endTime) return;
+        var nextRemaining = Math.max(0, Math.ceil((timerState.endTime - Date.now()) / 1000));
+        if (nextRemaining !== timerState.remainingSeconds) {
+          timerState.remainingSeconds = nextRemaining;
+          if (nextRemaining === 0) {
+            timerState.running = false;
+            timerState.endTime = null;
+            if (timerWorker) timerWorker.postMessage('stop');
+            playCompletionChime();
+            if ('Notification' in window && Notification.permission === 'granted') {
+              try {
+                new Notification('Reading Room', { body: MODES[timerState.mode].label + ' complete.' });
+              } catch (e) {}
+            }
+          }
+          saveState('reading_room_timer', timerState);
+          renderTimer();
+        }
+      }
+
+      function startTimer() {
+        if (timerState.remainingSeconds <= 0) {
+          timerState.remainingSeconds = timerState.totalSeconds;
+        }
+        timerState.running = true;
+        timerState.endTime = Date.now() + timerState.remainingSeconds * 1000;
+        if (timerWorker) timerWorker.postMessage('start');
+        if ('Notification' in window && Notification.permission === 'default') {
+          try {
+            Promise.resolve(Notification.requestPermission()).catch(function () {});
+          } catch (e) {}
+        }
+        saveState('reading_room_timer', timerState);
+        renderTimer();
+      }
+
+      function pauseTimer() {
+        timerState.running = false;
+        timerState.endTime = null;
+        if (timerWorker) timerWorker.postMessage('stop');
+        saveState('reading_room_timer', timerState);
+        renderTimer();
+      }
+
+      function resetTimer() {
+        pauseTimer();
+        timerState.remainingSeconds = timerState.totalSeconds;
+        saveState('reading_room_timer', timerState);
+        renderTimer();
+      }
+
+      function setDurationMinutes(mins) {
+        pauseTimer();
+        timerState.totalSeconds = mins * 60;
+        timerState.remainingSeconds = mins * 60;
+        saveState('reading_room_timer', timerState);
+        document.querySelectorAll('.preset-btn').forEach(function (btn) {
+          var active = Number(btn.getAttribute('data-minutes')) === mins;
+          btn.className = active
+            ? 'preset-btn px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container border border-light-primary transition-colors duration-state-change cursor-pointer'
+            : 'preset-btn px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer';
+        });
+        renderTimer();
+      }
+
+      startPauseBtn.addEventListener('click', function () {
+        if (timerState.running) pauseTimer();
+        else startTimer();
+      });
+
+      resetBtn.addEventListener('click', resetTimer);
+
+      if (heroStartPauseBtn) {
+        heroStartPauseBtn.addEventListener('click', function () {
+          if (timerState.running) pauseTimer();
+          else startTimer();
+        });
+      }
+
+      if (heroResetBtn) {
+        heroResetBtn.addEventListener('click', resetTimer);
+      }
+
+      document.getElementById('minus-5-btn').addEventListener('click', function () {
+        var nextMins = Math.max(5, Math.round(timerState.totalSeconds / 60) - 5);
+        setDurationMinutes(nextMins);
+      });
+
+      document.getElementById('plus-5-btn').addEventListener('click', function () {
+        var nextMins = Math.min(180, Math.round(timerState.totalSeconds / 60) + 5);
+        setDurationMinutes(nextMins);
+      });
+
+      document.querySelectorAll('.mode-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var mode = chip.getAttribute('data-mode');
+          timerState.mode = mode;
+          document.querySelectorAll('.mode-chip').forEach(function (c) {
+            var isSelected = c.getAttribute('data-mode') === mode;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            c.className = isSelected
+              ? 'mode-chip inline-flex items-center px-gutter-md py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container border border-light-primary transition-colors duration-state-change ease-state-change cursor-pointer'
+              : 'mode-chip inline-flex items-center px-gutter-md py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer';
+          });
+          setDurationMinutes(MODES[mode].minutes);
+        });
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setDurationMinutes(Number(btn.getAttribute('data-minutes')));
+        });
+      });
+
+      function populatePopOutWindow(win) {
+        if (!win || win.closed) return;
+        var pct = timerState.totalSeconds > 0
+          ? ((timerState.totalSeconds - timerState.remainingSeconds) / timerState.totalSeconds) * 100
+          : 0;
+        var clampedPct = Math.min(100, Math.max(0, pct));
+        var pCirc = 439.8;
+        var objText = activeObjectiveLabel ? activeObjectiveLabel.textContent : 'Open study block';
+        win.document.title = 'Active Session · Reading Room';
+        win.document.body.style.cssText = 'margin:0;padding:16px;font-family:Lato,sans-serif;background:#FAFAF2;color:#1B1C18;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:100vh;box-sizing:border-box;';
+        win.document.body.innerHTML =
+          '<div style="font-size:11px;color:#626200;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;">Active Session · Reading Room</div>' +
+          '<div style="position:relative;width:170px;height:170px;display:flex;align-items:center;justify-content:center;">' +
+            '<svg viewBox="0 0 170 170" style="width:170px;height:170px;">' +
+              '<circle cx="85" cy="85" r="80" fill="#FAFAF2" stroke="#CAC7AE" stroke-width="2" />' +
+              '<circle cx="85" cy="85" r="70" fill="#FFFFFF" stroke="#E3E3DB" stroke-width="7" />' +
+              '<circle id="pip-ring" cx="85" cy="85" r="70" fill="none" stroke="' + (timerState.running ? '#A800AB' : '#626200') + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="439.8" stroke-dashoffset="' + (pCirc * (1 - clampedPct / 100)) + '" transform="rotate(-90 85 85)" />' +
+              '<g id="pip-hand" transform="rotate(' + ((clampedPct / 100) * 360).toFixed(1) + ' 85 85)"><polygon points="85,10 81,19 89,19" fill="#A800AB" /></g>' +
+            '</svg>' +
+            '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;">' +
+              '<div id="pip-clock" style="font-family:\'Source Code Pro\',monospace;font-size:32px;font-weight:600;font-variant-numeric:tabular-nums;">' + formatTime(timerState.remainingSeconds) + '</div>' +
+              '<div style="font-size:11px;color:#484835;">' + MODES[timerState.mode].label + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<button id="pip-toggle" style="padding:8px 18px;border-radius:9999px;border:none;background:' + (timerState.running ? '#A800AB' : '#626200') + ';color:#FFFFFF;font-weight:700;font-size:12px;letter-spacing:0.4px;text-transform:uppercase;cursor:pointer;">' + (timerState.running ? 'Timer On · Pause' : 'Timer Off · Start') + '</button>' +
+          '<div id="pip-obj" style="font-size:12px;color:#484835;max-width:260px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + objText + '</div>';
+        win.document.getElementById('pip-toggle').addEventListener('click', function () {
+          if (timerState.running) pauseTimer();
+          else startTimer();
+        });
+      }
+
+      async function openPopOutClock() {
+        if (pipWindow && !pipWindow.closed) {
+          try { pipWindow.focus(); } catch (e) {}
+          return;
+        }
+        if ('documentPictureInPicture' in window) {
+          try {
+            pipWindow = await window.documentPictureInPicture.requestWindow({ width: 300, height: 320 });
+            populatePopOutWindow(pipWindow);
+            return;
+          } catch (e) {}
+        }
+        try {
+          pipWindow = window.open('', 'ReadingRoomMini', 'width=320,height=340,popup=yes');
+          if (pipWindow) {
+            populatePopOutWindow(pipWindow);
+          }
+        } catch (e) {}
+      }
+
+      if (pipBtn) pipBtn.addEventListener('click', openPopOutClock);
+      var miniPipBtn = document.getElementById('mini-pip-btn');
+      if (miniPipBtn) miniPipBtn.addEventListener('click', openPopOutClock);
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && timerState.running) onTick();
+      });
+
+      if (timerState.running && timerWorker) {
+        timerWorker.postMessage('start');
+      }
+      renderTimer();
+
+      // --- Study Checklist, 3:5 Pro / 2:5 Personal Ratio, Rewards & Next-Day Continuation ---
+      function getLocalDateKey(d) {
+        var dt = d || new Date();
+        var y = dt.getFullYear();
+        var m = String(dt.getMonth() + 1).padStart(2, '0');
+        var day = String(dt.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      var todayKey = getLocalDateKey();
+      var defaultTasks = [
+        { id: 't1', text: 'Outline distributed consensus lecture notes', done: true, active: false, category: 'professional', date: todayKey, completedAt: todayKey },
+        { id: 't2', text: 'Implement Raft leader election state machine', done: false, active: true, category: 'professional', date: todayKey },
+        { id: 't3', text: 'Read Lamport 1998 Paxos paper (Sections 1–4)', done: false, active: false, category: 'professional', date: todayKey },
+        { id: 't4', text: '30m evening mobility & journal reflection', done: false, active: false, category: 'personal', date: todayKey }
+      ];
+
+      var tasks = loadState('reading_room_tasks', defaultTasks);
+      var lastVisitDate = loadState('reading_room_last_date', todayKey);
+      var taskHistory = loadState('reading_room_task_history', null);
+      if (!taskHistory) {
+        var d1 = new Date(); d1.setDate(d1.getDate() - 1);
+        var d2 = new Date(); d2.setDate(d2.getDate() - 2);
+        var d3 = new Date(); d3.setDate(d3.getDate() - 3);
+        var k1 = getLocalDateKey(d1);
+        var k2 = getLocalDateKey(d2);
+        var k3 = getLocalDateKey(d3);
+        taskHistory = {};
+        taskHistory[k1] = [
+          { id: 'h1', text: 'Draft distributed consensus state diagram', category: 'professional', points: 15 },
+          { id: 'h2', text: 'Review RPC timeout edge cases', category: 'professional', points: 15 },
+          { id: 'h3', text: 'Refactor storage log compaction tests', category: 'professional', points: 15 },
+          { id: 'h4', text: 'Evening 5km run & hydration', category: 'personal', points: 10 },
+          { id: 'h5', text: 'Read 20 pages of non-fiction', category: 'personal', points: 10 }
+        ];
+        taskHistory[k2] = [
+          { id: 'h6', text: 'Benchmark Raft append-entries latency', category: 'professional', points: 15 },
+          { id: 'h7', text: 'Write lab report abstract', category: 'professional', points: 15 },
+          { id: 'h8', text: 'Plan weekly meal prep', category: 'personal', points: 10 }
+        ];
+        taskHistory[k3] = [
+          { id: 'h9', text: 'Implement snapshot chunk streaming', category: 'professional', points: 15 },
+          { id: 'h10', text: 'Debug leader step-down race', category: 'professional', points: 15 },
+          { id: 'h11', text: 'Annotate Chandy-Lamport paper', category: 'professional', points: 15 },
+          { id: 'h12', text: 'Call family & unwind', category: 'personal', points: 10 },
+          { id: 'h13', text: '15m mindfulness breathing', category: 'personal', points: 10 }
+        ];
+        saveState('reading_room_task_history', taskHistory);
+      }
+
+      // Normalize any legacy tasks without category
+      tasks.forEach(function (t) {
+        if (!t.category) t.category = 'professional';
+        if (!t.date) t.date = todayKey;
+      });
+
+      // Seamless Next-Day Continuation: archive completed tasks from prior day, carry incomplete tasks forward cleanly as today's tasks
+      if (lastVisitDate !== todayKey) {
+        var archived = tasks.filter(function (t) { return t.done; });
+        if (archived.length > 0) {
+          if (!taskHistory[lastVisitDate]) taskHistory[lastVisitDate] = [];
+          archived.forEach(function (t) {
+            var exists = taskHistory[lastVisitDate].some(function (h) { return h.id === t.id; });
+            if (!exists) {
+              taskHistory[lastVisitDate].push({
+                id: t.id,
+                text: t.text,
+                category: t.category || 'professional',
+                points: (t.category === 'personal' ? 10 : 15)
+              });
+            }
+          });
+          saveState('reading_room_task_history', taskHistory);
+        }
+        tasks = tasks.filter(function (t) { return !t.done; }).map(function (t) {
+          t.date = todayKey;
+          return t;
+        });
+        saveState('reading_room_tasks', tasks);
+      }
+      saveState('reading_room_last_date', todayKey);
+
+      var selectedCategory = 'professional';
+      var catProBtn = document.getElementById('task-cat-pro');
+      var catPerBtn = document.getElementById('task-cat-per');
+
+      function updateCategoryButtons() {
+        if (catProBtn) {
+          var isPro = selectedCategory === 'professional';
+          catProBtn.setAttribute('aria-pressed', isPro ? 'true' : 'false');
+          catProBtn.className = isPro
+            ? 'px-gutter-sm py-1 rounded bg-light-secondary-container text-light-on-secondary-container border border-light-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer'
+            : 'px-gutter-sm py-1 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high font-label text-label-sm transition-colors duration-state-change cursor-pointer';
+        }
+        if (catPerBtn) {
+          var isPer = selectedCategory === 'personal';
+          catPerBtn.setAttribute('aria-pressed', isPer ? 'true' : 'false');
+          catPerBtn.className = isPer
+            ? 'px-gutter-sm py-1 rounded bg-light-tertiary-container text-light-on-tertiary-container border border-light-tertiary font-label text-label-sm transition-colors duration-state-change cursor-pointer'
+            : 'px-gutter-sm py-1 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-high font-label text-label-sm transition-colors duration-state-change cursor-pointer';
+        }
+      }
+
+      if (catProBtn) {
+        catProBtn.addEventListener('click', function () {
+          selectedCategory = 'professional';
+          updateCategoryButtons();
+        });
+      }
+      if (catPerBtn) {
+        catPerBtn.addEventListener('click', function () {
+          selectedCategory = 'personal';
+          updateCategoryButtons();
+        });
+      }
+
+      var checklistEl = document.getElementById('checklist-items');
+      var checklistSummaryEl = document.getElementById('checklist-summary');
+      var activeObjectiveLabel = document.getElementById('active-objective-label');
+      var todayPointsBadgeEl = document.getElementById('today-points-badge');
+      var ratioProLabelEl = document.getElementById('ratio-pro-label');
+      var ratioPerLabelEl = document.getElementById('ratio-per-label');
+      var ratioBonusPillEl = document.getElementById('ratio-bonus-pill');
+      var ratioProFillEl = document.getElementById('ratio-pro-fill');
+      var ratioPerFillEl = document.getElementById('ratio-per-fill');
+
+      function syncTodayHistoryAndRewards() {
+        var doneTasks = tasks.filter(function (t) { return t.done; });
+        var proDone = doneTasks.filter(function (t) { return t.category !== 'personal'; }).length;
+        var perDone = doneTasks.filter(function (t) { return t.category === 'personal'; }).length;
+        var ratioMet = proDone >= 3 && perDone >= 2;
+        var points = proDone * 15 + perDone * 10 + (ratioMet ? 25 : 0);
+
+        taskHistory[todayKey] = doneTasks.map(function (t) {
+          return {
+            id: t.id,
+            text: t.text,
+            category: t.category || 'professional',
+            points: t.category === 'personal' ? 10 : 15
+          };
+        });
+        saveState('reading_room_task_history', taskHistory);
+
+        if (todayPointsBadgeEl) todayPointsBadgeEl.textContent = '+' + points + ' pts';
+        if (ratioProLabelEl) ratioProLabelEl.textContent = 'Pro 3:5 · ' + proDone + '/3';
+        if (ratioPerLabelEl) ratioPerLabelEl.textContent = 'Personal 2:5 · ' + perDone + '/2';
+        if (ratioBonusPillEl) {
+          ratioBonusPillEl.textContent = ratioMet ? '3:5 + 2:5 Bonus +25 pts!' : 'Bonus: +25 pts';
+          ratioBonusPillEl.className = ratioMet
+            ? 'font-label text-label-sm text-light-tertiary tabular-nums'
+            : 'font-label text-label-sm text-light-on-surface-variant tabular-nums';
+        }
+        if (ratioProFillEl) ratioProFillEl.style.width = Math.min(100, Math.round((proDone / 3) * 100)) + '%';
+        if (ratioPerFillEl) ratioPerFillEl.style.width = Math.min(100, Math.round((perDone / 2) * 100)) + '%';
+      }
+
+      function renderTasks() {
+        checklistEl.innerHTML = '';
+        var doneCount = 0;
+        var activeTask = null;
+
+        tasks.forEach(function (task) {
+          if (task.done) doneCount++;
+          if (task.active && !task.done) activeTask = task;
+
+          var isPersonal = task.category === 'personal';
+          var li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container border ' +
+            (task.active ? 'border-light-primary' : 'border-light-outline-variant');
+
+          var label = document.createElement('label');
+          label.setAttribute('data-component-id', task.done ? 'checkbox-checked' : 'checkbox-standard');
+          label.setAttribute('data-component-type', 'checkbox');
+          label.setAttribute('data-component-variant', task.done ? 'checked' : 'standard');
+          label.className = 'inline-flex items-center gap-gutter-sm flex-1 cursor-pointer min-w-0';
+
+          var cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = task.done;
+          cb.className = 'h-4.5 w-4.5 rounded-sm border-light-outline bg-light-surface-container-lowest text-light-primary focus:ring-light-primary cursor-pointer shrink-0';
+          cb.addEventListener('change', function () {
+            task.done = cb.checked;
+            task.completedAt = cb.checked ? todayKey : null;
+            saveState('reading_room_tasks', tasks);
+            renderTasks();
+          });
+
+          var textWrap = document.createElement('div');
+          textWrap.className = 'flex flex-col gap-0.5 min-w-0';
+
+          var span = document.createElement('span');
+          span.setAttribute('data-design-text-token', 'body-md');
+          span.className = 'font-body text-body-md ' + (task.done ? 'text-light-on-surface-variant line-through' : 'text-light-on-surface');
+          span.textContent = task.text;
+
+          var metaRow = document.createElement('div');
+          metaRow.className = 'flex items-center gap-gutter-xs';
+          metaRow.innerHTML =
+            '<span class="font-label text-label-sm px-1.5 py-0.5 rounded ' +
+              (isPersonal ? 'bg-light-tertiary-container text-light-on-tertiary-container' : 'bg-light-secondary-container text-light-on-secondary-container') +
+            '">' + (isPersonal ? 'Personal' : 'Pro') + '</span>' +
+            '<span class="font-display text-label-sm text-light-on-surface-variant tabular-nums">+' + (isPersonal ? '10' : '15') + ' pts</span>';
+
+          textWrap.appendChild(span);
+          textWrap.appendChild(metaRow);
+
+          label.appendChild(cb);
+          label.appendChild(textWrap);
+
+          var actions = document.createElement('div');
+          actions.className = 'flex items-center gap-gutter-xs shrink-0';
+
+          var focusBtn = document.createElement('button');
+          focusBtn.type = 'button';
+          focusBtn.setAttribute('aria-label', 'Focus on ' + task.text);
+          focusBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded transition-colors duration-state-change cursor-pointer ' +
+            (task.active ? 'text-light-on-secondary-container bg-light-secondary-container' : 'text-light-on-surface-variant hover:bg-light-surface-container-high');
+          focusBtn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">center_focus_strong</span>';
+          focusBtn.addEventListener('click', function () {
+            tasks.forEach(function (t) { t.active = (t.id === task.id); });
+            saveState('reading_room_tasks', tasks);
+            renderTasks();
+          });
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('data-component-id', 'button-icon');
+          delBtn.setAttribute('data-component-type', 'button');
+          delBtn.setAttribute('data-component-variant', 'icon');
+          delBtn.setAttribute('aria-label', 'Remove ' + task.text);
+          delBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change cursor-pointer';
+          delBtn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>';
+          delBtn.addEventListener('click', function () {
+            tasks = tasks.filter(function (t) { return t.id !== task.id; });
+            saveState('reading_room_tasks', tasks);
+            renderTasks();
+          });
+
+          actions.appendChild(focusBtn);
+          actions.appendChild(delBtn);
+          li.appendChild(label);
+          li.appendChild(actions);
+          checklistEl.appendChild(li);
+        });
+
+        checklistSummaryEl.textContent = doneCount + ' of ' + tasks.length + ' objectives complete';
+        var currentObjText = activeTask ? activeTask.text : (tasks.find(function (t) { return !t.done; }) || { text: 'Open study block' }).text;
+        activeObjectiveLabel.textContent = currentObjText;
+        if (miniObjectiveEl) miniObjectiveEl.textContent = currentObjText;
+        syncTodayHistoryAndRewards();
+      }
+
+      var addTaskFormEl = document.getElementById('add-task-form');
+      var newTaskInputEl = document.getElementById('new-task-input');
+      var addTaskBtnEl = document.getElementById('add-task-btn');
+
+      function addTaskFromInput() {
+        if (!newTaskInputEl) return;
+        var text = newTaskInputEl.value.trim();
+        if (!text) return;
+        tasks.push({
+          id: 't' + Date.now() + Math.floor(Math.random() * 1000),
+          text: text,
+          done: false,
+          active: tasks.length === 0,
+          category: selectedCategory,
+          date: todayKey
+        });
+        newTaskInputEl.value = '';
+        saveState('reading_room_tasks', tasks);
+        renderTasks();
+      }
+
+      if (addTaskFormEl) {
+        addTaskFormEl.addEventListener('submit', function (e) {
+          e.preventDefault();
+          addTaskFromInput();
+        });
+      }
+
+      if (addTaskBtnEl) {
+        addTaskBtnEl.addEventListener('click', function (e) {
+          e.preventDefault();
+          addTaskFromInput();
+        });
+      }
+
+      if (newTaskInputEl) {
+        newTaskInputEl.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addTaskFromInput();
+          }
+        });
+      }
+
+      document.getElementById('clear-completed-btn').addEventListener('click', function () {
+        tasks = tasks.filter(function (t) { return !t.done; });
+        saveState('reading_room_tasks', tasks);
+        renderTasks();
+      });
+
+      renderTasks();
+
+      // --- Synthesized Web Audio Ambient Engine ---
+      var CHANNELS = [
+        { id: 'rain', name: 'Steady Rain', desc: 'Soft rainfall on slate roof', icon: 'rainy', enabled: true, volume: 45 },
+        { id: 'white', name: 'White Noise', desc: 'Balanced broadband masking', icon: 'graphic_eq', enabled: false, volume: 30 },
+        { id: 'library', name: 'Library Ambience', desc: 'Quiet room tone & distant hush', icon: 'menu_book', enabled: true, volume: 55 },
+        { id: 'brown', name: 'Brown Noise', desc: 'Deep low-frequency rumble', icon: 'waves', enabled: false, volume: 40 },
+        { id: 'thunder', name: 'Distant Thunder', desc: 'Low-pass atmospheric roll', icon: 'thunderstorm', enabled: false, volume: 35 },
+        { id: 'fireplace', name: 'Fireplace Crackling', desc: 'Warm hearth & ember hiss', icon: 'local_fire_department', enabled: false, volume: 40 }
+      ];
+
+      var audioState = loadState('reading_room_audio', {
+        masterOn: false,
+        channels: CHANNELS
+      });
+
+      var audioCtx = null;
+      var masterGain = null;
+      var channelNodes = {};
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = audioState.masterOn ? 1 : 0;
+          masterGain.connect(audioCtx.destination);
+        }
+        return audioCtx;
+      }
+
+      function createNoiseBuffer(ctx, type) {
+        var bufferSize = ctx.sampleRate * 4;
+        var buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        var data = buffer.getChannelData(0);
+        var lastOut = 0;
+        var b0 = 0, b1 = 0, b2 = 0;
+        for (var i = 0; i < bufferSize; i++) {
+          var white = Math.random() * 2 - 1;
+          if (type === 'white') {
+            data[i] = white * 0.42;
+          } else if (type === 'brown' || type === 'thunder') {
+            lastOut = (lastOut + (0.03 * white)) / 1.03;
+            var swell = type === 'thunder' ? (0.65 + 0.35 * Math.sin((i / ctx.sampleRate) * 0.8)) : 1;
+            data[i] = Math.max(-0.9, Math.min(0.9, lastOut * 3.4 * swell));
+          } else if (type === 'fireplace') {
+            b0 = 0.995 * b0 + white * 0.045;
+            var crackle = Math.random() > 0.9978 ? (Math.random() * 1.1 - 0.55) : 0;
+            data[i] = Math.max(-0.9, Math.min(0.9, b0 * 2.2 + crackle));
+          } else if (type === 'rain') {
+            b0 = 0.99886 * b0 + white * 0.0555179;
+            b1 = 0.99332 * b1 + white * 0.0750759;
+            b2 = 0.96900 * b2 + white * 0.1538520;
+            var drop = Math.random() > 0.9992 ? (Math.random() * 0.35 - 0.175) : 0;
+            data[i] = Math.max(-0.9, Math.min(0.9, (b0 + b1 + b2 + white * 0.22) * 0.28 + drop));
+          } else {
+            b0 = 0.99886 * b0 + white * 0.0555179;
+            b1 = 0.99332 * b1 + white * 0.0750759;
+            b2 = 0.96900 * b2 + white * 0.1538520;
+            data[i] = Math.max(-0.9, Math.min(0.9, (b0 + b1 + b2 + white * 0.18) * 0.26));
+          }
+        }
+        return buffer;
+      }
+
+      function startChannelNode(ch) {
+        var ctx = ensureAudioContext();
+        if (!ctx || channelNodes[ch.id]) return;
+
+        var source = ctx.createBufferSource();
+        source.buffer = createNoiseBuffer(ctx, ch.id);
+        source.loop = true;
+
+        var filter = ctx.createBiquadFilter();
+        if (ch.id === 'rain') {
+          filter.type = 'bandpass';
+          filter.frequency.value = 1050;
+          filter.Q.value = 0.45;
+        } else if (ch.id === 'library') {
+          filter.type = 'lowpass';
+          filter.frequency.value = 680;
+        } else if (ch.id === 'thunder') {
+          filter.type = 'lowpass';
+          filter.frequency.value = 260;
+        } else if (ch.id === 'brown') {
+          filter.type = 'lowpass';
+          filter.frequency.value = 400;
+        } else if (ch.id === 'fireplace') {
+          filter.type = 'bandpass';
+          filter.frequency.value = 880;
+          filter.Q.value = 0.45;
+        } else {
+          filter.type = 'lowpass';
+          filter.frequency.value = 5500;
+        }
+
+        var gain = ctx.createGain();
+        gain.gain.value = ch.enabled ? (ch.volume / 100) * 0.85 : 0;
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+        source.start(0);
+        channelNodes[ch.id] = { source: source, gain: gain };
+      }
+
+      function applyAudioGains(ctx) {
+        if (!ctx || !masterGain) return;
+        var now = ctx.currentTime;
+        if (!audioState.masterOn) {
+          masterGain.gain.setTargetAtTime(0, now, 0.04);
+          return;
+        }
+        masterGain.gain.setTargetAtTime(1, now, 0.04);
+        audioState.channels.forEach(function (ch) {
+          if (ch.enabled) {
+            startChannelNode(ch);
+            if (channelNodes[ch.id]) {
+              channelNodes[ch.id].gain.gain.setTargetAtTime((ch.volume / 100) * 0.85, now, 0.04);
+            }
+          } else if (channelNodes[ch.id]) {
+            channelNodes[ch.id].gain.gain.setTargetAtTime(0, now, 0.04);
+          }
+        });
+      }
+
+      function syncAudioEngine() {
+        var ctx = ensureAudioContext();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') {
+          try {
+            ctx.resume().then(function () {
+              applyAudioGains(ctx);
+            }).catch(function () {});
+          } catch (e) {}
+        }
+        applyAudioGains(ctx);
+      }
+
+      var masterToggleBtn = document.getElementById('master-audio-toggle');
+      var masterToggleThumb = document.getElementById('master-toggle-thumb');
+      var masterToggleText = document.getElementById('master-toggle-text');
+      var audioStatusText = document.getElementById('audio-status-text');
+      var soundChannelsEl = document.getElementById('sound-channels');
+      var activeChannelsCountEl = document.getElementById('active-channels-count');
+
+      function renderAudioUI() {
+        var isOn = audioState.masterOn;
+        masterToggleBtn.setAttribute('aria-checked', isOn ? 'true' : 'false');
+        masterToggleBtn.className = isOn
+          ? 'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-light-primary border border-light-primary p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary'
+          : 'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-light-surface-container-highest border border-light-outline-variant p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+        masterToggleThumb.className = isOn
+          ? 'pointer-events-none inline-block h-4.5 w-4.5 translate-x-5 rounded-full bg-light-on-primary transition-transform duration-state-change ease-state-change'
+          : 'pointer-events-none inline-block h-4.5 w-4.5 translate-x-0 rounded-full bg-light-on-surface-variant transition-transform duration-state-change ease-state-change';
+        masterToggleText.textContent = isOn ? 'Audio On' : 'Audio Off';
+
+        var armedCount = audioState.channels.filter(function (c) { return c.enabled; }).length;
+        activeChannelsCountEl.textContent = armedCount + (isOn ? ' active' : ' armed');
+        audioStatusText.textContent = isOn
+          ? (armedCount > 0 ? armedCount + ' ambient channels playing' : 'Audio on · Enable a channel below')
+          : 'Soundscape muted · Toggle to begin';
+
+        soundChannelsEl.innerHTML = '';
+        audioState.channels.forEach(function (ch) {
+          var row = document.createElement('div');
+          row.className = 'rounded bg-light-surface-container border p-gutter-md flex flex-col justify-between gap-gutter-sm ' +
+            (ch.enabled ? 'border-light-primary' : 'border-light-outline-variant');
+
+          var top = document.createElement('div');
+          top.className = 'flex items-center justify-between gap-gutter-sm';
+
+          var info = document.createElement('div');
+          info.className = 'flex items-center gap-gutter-sm min-w-0';
+          info.innerHTML =
+            '<span class="material-symbols-outlined text-title-md shrink-0 ' + (ch.enabled ? 'text-light-primary' : 'text-light-on-surface-variant') + '" aria-hidden="true">' + ch.icon + '</span>' +
+            '<div class="flex flex-col min-w-0">' +
+              '<span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">' + ch.name + '</span>' +
+              '<span class="font-body text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">' + ch.desc + '</span>' +
+            '</div>';
+
+          var toggle = document.createElement('button');
+          toggle.type = 'button';
+          toggle.setAttribute('role', 'switch');
+          toggle.setAttribute('aria-checked', ch.enabled ? 'true' : 'false');
+          toggle.setAttribute('aria-label', 'Toggle ' + ch.name);
+          toggle.setAttribute('data-component-id', ch.enabled ? 'toggle-standard-on' : 'toggle-standard');
+          toggle.setAttribute('data-component-type', 'toggle');
+          toggle.setAttribute('data-component-variant', 'standard');
+          toggle.className = ch.enabled
+            ? 'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-light-primary border border-light-primary p-0.5 transition-colors duration-state-change ease-state-change'
+            : 'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-light-surface-container-highest border border-light-outline-variant p-0.5 transition-colors duration-state-change ease-state-change';
+          toggle.innerHTML = '<span class="pointer-events-none inline-block h-4.5 w-4.5 rounded-full transition-transform duration-state-change ease-state-change ' +
+            (ch.enabled ? 'translate-x-5 bg-light-on-primary' : 'translate-x-0 bg-light-on-surface-variant') + '"></span>';
+
+          toggle.addEventListener('click', function () {
+            ch.enabled = !ch.enabled;
+            if (ch.enabled && !audioState.masterOn) {
+              audioState.masterOn = true;
+            }
+            saveState('reading_room_audio', audioState);
+            syncAudioEngine();
+            renderAudioUI();
+          });
+
+          top.appendChild(info);
+          top.appendChild(toggle);
+
+          var sliderWrap = document.createElement('label');
+          sliderWrap.setAttribute('data-component-id', 'slider-continuous');
+          sliderWrap.setAttribute('data-component-type', 'slider');
+          sliderWrap.setAttribute('data-component-variant', 'continuous');
+          sliderWrap.className = 'flex items-center gap-gutter-md w-full';
+
+          var range = document.createElement('input');
+          range.type = 'range';
+          range.min = '0';
+          range.max = '100';
+          range.step = '1';
+          range.value = String(ch.volume);
+          range.setAttribute('aria-label', ch.name + ' volume');
+          range.className = 'w-full h-1.5 bg-light-surface-container-highest rounded-full appearance-none cursor-pointer accent-light-primary';
+
+          var valDisplay = document.createElement('span');
+          valDisplay.setAttribute('data-design-text-token', 'label-sm');
+          valDisplay.className = 'font-display text-label-sm text-light-on-surface-variant tabular-nums w-9 text-right';
+          valDisplay.textContent = ch.volume + '%';
+
+          range.addEventListener('input', function () {
+            ch.volume = Number(range.value);
+            valDisplay.textContent = ch.volume + '%';
+            if (ch.volume > 0 && !ch.enabled) {
+              ch.enabled = true;
+              audioState.masterOn = true;
+            }
+            saveState('reading_room_audio', audioState);
+            syncAudioEngine();
+          });
+
+          sliderWrap.appendChild(range);
+          sliderWrap.appendChild(valDisplay);
+          row.appendChild(top);
+          row.appendChild(sliderWrap);
+          soundChannelsEl.appendChild(row);
+        });
+      }
+
+      masterToggleBtn.addEventListener('click', function () {
+        audioState.masterOn = !audioState.masterOn;
+        saveState('reading_room_audio', audioState);
+        syncAudioEngine();
+        renderAudioUI();
+      });
+
+      document.querySelectorAll('.scene-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var scene = btn.getAttribute('data-scene');
+          if (scene === 'silence') {
+            audioState.masterOn = false;
+          } else {
+            audioState.masterOn = true;
+            audioState.channels.forEach(function (ch) {
+              if (scene === 'rainy-study') {
+                ch.enabled = (ch.id === 'rain' || ch.id === 'thunder' || ch.id === 'fireplace');
+                if (ch.id === 'rain') ch.volume = 60;
+                if (ch.id === 'thunder') ch.volume = 25;
+                if (ch.id === 'fireplace') ch.volume = 35;
+              } else if (scene === 'quiet-library') {
+                ch.enabled = (ch.id === 'library' || ch.id === 'rain');
+                if (ch.id === 'library') ch.volume = 65;
+                if (ch.id === 'rain') ch.volume = 25;
+              } else if (scene === 'white-mask') {
+                ch.enabled = (ch.id === 'white' || ch.id === 'brown');
+                if (ch.id === 'white') ch.volume = 45;
+                if (ch.id === 'brown') ch.volume = 35;
+              }
+            });
+          }
+          saveState('reading_room_audio', audioState);
+          syncAudioEngine();
+          renderAudioUI();
+        });
+      });
+
+      renderAudioUI();
+
+      // --- Keyboard Shortcuts (Space: Play/Pause, M: Mute/Unmute) ---
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (timerState.running) pauseTimer();
+          else startTimer();
+        } else if (e.key === 'm' || e.key === 'M') {
+          audioState.masterOn = !audioState.masterOn;
+          saveState('reading_room_audio', audioState);
+          syncAudioEngine();
+          renderAudioUI();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

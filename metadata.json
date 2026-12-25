@@ -1,0 +1,6 @@
+{
+  "name": "Reading Room — Study Timer",
+  "description": "A focused study timer workspace with a triadic split-block chronometer, daily objective ratio checklist, synthesized ambient soundscape console, floating mini-timer, and focus analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
